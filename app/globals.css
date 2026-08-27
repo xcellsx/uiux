@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --offwhite: #f5f2ec;
+  --offblack: #1c1b18;
+  --terracotta: #ae2217;
+  --paper-deep: #ebe6dc;
+  --muted: rgba(28, 27, 24, 0.55);
+  --line: rgba(28, 27, 24, 0.12);
+  --background: var(--offwhite);
+  --foreground: var(--offblack);
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --color-offwhite: var(--offwhite);
+  --color-offblack: var(--offblack);
+  --color-terracotta: var(--terracotta);
+  --color-paper-deep: var(--paper-deep);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--offwhite);
+    color: var(--offblack);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--terracotta) 22%, white);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .atmosphere {
+    background:
+      radial-gradient(ellipse 80% 55% at 100% 0%, rgba(174, 34, 23, 0.07), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 0% 100%, rgba(28, 27, 24, 0.04), transparent 50%),
+      linear-gradient(180deg, #f7f4ef 0%, var(--offwhite) 45%, #efe9e0 100%);
+  }
+
+  .reveal {
+    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 120ms;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 220ms;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 320ms;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-delay-1,
+    .reveal-delay-2,
+    .reveal-delay-3 {
+      animation: none;
+    }
+  }
+}
