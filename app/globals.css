@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --offwhite: #f5f2ec;
-  --offblack: #1c1b18;
-  --terracotta: #ae2217;
-  --paper-deep: #ebe6dc;
-  --muted: rgba(28, 27, 24, 0.55);
-  --line: rgba(28, 27, 24, 0.12);
-  --background: var(--offwhite);
-  --foreground: var(--offblack);
+  --ink: #0c1219;
+  --mist: #edf2f6;
+  --mist-deep: #d8e3ec;
+  --signal: #1b7a6e;
+  --signal-soft: rgba(27, 122, 110, 0.14);
+  --fog: rgba(12, 18, 25, 0.58);
+  --rule: rgba(12, 18, 25, 0.1);
+  --background: var(--mist);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
-  --color-offwhite: var(--offwhite);
-  --color-offblack: var(--offblack);
-  --color-terracotta: var(--terracotta);
-  --color-paper-deep: var(--paper-deep);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --color-mist-deep: var(--mist-deep);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-fog: var(--fog);
+  --color-rule: var(--rule);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 }
 
 @layer base {
   * {
-    border-color: var(--line);
+    border-color: var(--rule);
   }
 
   html {
@@ -35,20 +37,20 @@
   }
 
   body {
-    background: var(--offwhite);
-    color: var(--offblack);
+    background: var(--mist);
+    color: var(--ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--terracotta) 22%, white);
+    background: color-mix(in oklab, var(--signal) 28%, white);
   }
 }
 
 @layer utilities {
-  .font-serif {
-    font-family: var(--font-serif);
+  .font-display {
+    font-family: var(--font-display);
   }
 
   .font-mono {
@@ -57,31 +59,68 @@
 
   .atmosphere {
     background:
-      radial-gradient(ellipse 80% 55% at 100% 0%, rgba(174, 34, 23, 0.07), transparent 55%),
-      radial-gradient(ellipse 55% 40% at 0% 100%, rgba(28, 27, 24, 0.04), transparent 50%),
-      linear-gradient(180deg, #f7f4ef 0%, var(--offwhite) 45%, #efe9e0 100%);
+      radial-gradient(ellipse 70% 50% at 85% -10%, rgba(27, 122, 110, 0.16), transparent 55%),
+      radial-gradient(ellipse 50% 40% at -5% 30%, rgba(12, 18, 25, 0.05), transparent 50%),
+      linear-gradient(165deg, #f5f8fb 0%, var(--mist) 42%, #e4edf4 100%);
+    background-attachment: fixed;
+  }
+
+  .hero-plane {
+    background:
+      linear-gradient(115deg, transparent 35%, rgba(27, 122, 110, 0.08) 100%),
+      radial-gradient(ellipse 90% 80% at 70% 40%, rgba(216, 227, 236, 0.9), transparent 70%);
+  }
+
+  .journey-lines {
+    background-image:
+      radial-gradient(circle at 20% 40%, rgba(27, 122, 110, 0.35) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 45% 28%, rgba(12, 18, 25, 0.2) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 68% 55%, rgba(27, 122, 110, 0.4) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 82% 22%, rgba(12, 18, 25, 0.18) 0 1.5px, transparent 2px),
+      linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 18%,
+        rgba(27, 122, 110, 0.22) 18.2%,
+        transparent 18.5%,
+        transparent 42%,
+        rgba(12, 18, 25, 0.12) 42.2%,
+        transparent 42.5%,
+        transparent 65%,
+        rgba(27, 122, 110, 0.18) 65.2%,
+        transparent 65.5%
+      );
+    animation: drift 18s ease-in-out infinite alternate;
   }
 
   .reveal {
-    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .reveal-delay-1 {
-    animation-delay: 120ms;
+    animation-delay: 100ms;
   }
 
   .reveal-delay-2 {
-    animation-delay: 220ms;
+    animation-delay: 200ms;
   }
 
   .reveal-delay-3 {
-    animation-delay: 320ms;
+    animation-delay: 300ms;
+  }
+
+  .hover-shift {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  }
+
+  .hover-shift:hover {
+    transform: translateX(6px);
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
@@ -89,12 +128,28 @@
     }
   }
 
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: translate3d(-1.5%, 1%, 0) scale(1.03);
+      opacity: 1;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .reveal,
     .reveal-delay-1,
     .reveal-delay-2,
-    .reveal-delay-3 {
+    .reveal-delay-3,
+    .journey-lines {
       animation: none;
+    }
+
+    .hover-shift:hover {
+      transform: none;
     }
   }
 }

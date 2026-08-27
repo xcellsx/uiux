@@ -10,35 +10,35 @@ export default function ApproachPage() {
   return (
     <div className="px-[clamp(1.5rem,4vw,5rem)] py-[clamp(2rem,6vh,4rem)]">
       <SectionLabel>[ Approach ]</SectionLabel>
-      <h1 className="mt-5 max-w-3xl font-serif text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.02em] text-terracotta">
+      <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.1rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
         Across projects, I start with the problem — not the screens.
       </h1>
-      <p className="mt-5 max-w-2xl font-sans text-sm leading-relaxed text-offblack/70 sm:text-base">
+      <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-fog">
         Research and validation, then persona and user journey mapping, then wireframes
         benchmarked against industry standards, then testing. That spine stays consistent from
         school 0→1 work to internship product teams.
       </p>
 
-      <div className="mt-12 border-t border-line">
+      <ol className="mt-14 space-y-10">
         {site.process.map((item) => (
-          <div
+          <li
             key={item.step}
-            className="grid gap-3 border-b border-line py-8 md:grid-cols-[5rem_minmax(10rem,24%)_1fr]"
+            className="grid gap-3 md:grid-cols-[4.5rem_minmax(10rem,22%)_1fr] md:gap-6"
           >
-            <p className="font-mono text-[11px] tracking-[0.14em] text-terracotta uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-signal uppercase">
               {item.step}
             </p>
-            <h2 className="font-serif text-xl font-medium tracking-[-0.02em] text-offblack">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
               {item.title}
             </h2>
-            <p className="font-sans text-sm leading-relaxed text-offblack/70">{item.body}</p>
-          </div>
+            <p className="font-sans text-sm leading-relaxed text-fog md:text-base">{item.body}</p>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      <div className="mt-12 max-w-2xl border border-line px-6 py-7">
+      <div className="mt-16 max-w-2xl">
         <SectionLabel>[ Working // Note ]</SectionLabel>
-        <p className="mt-4 font-sans text-sm leading-relaxed text-offblack/70">
+        <p className="mt-4 font-sans text-sm leading-relaxed text-fog md:text-base">
           A Shopee design-test critique taught me to go deep on one issue instead of fixing
           everything at once. That prioritization habit now shapes how I scope research, journeys,
           and redesigns.

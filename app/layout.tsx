@@ -1,23 +1,23 @@
 import type { Metadata } from "next"
-import { DM_Sans, Playfair_Display, Space_Mono } from "next/font/google"
+import { Figtree, IBM_Plex_Mono, Syne } from "next/font/google"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { site } from "@/lib/content"
 import "./globals.css"
 
-const playfair = Playfair_Display({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-syne",
 })
 
-const dmSans = DM_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-figtree",
 })
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-space-mono",
+  variable: "--font-plex-mono",
 })
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${dmSans.variable} ${spaceMono.variable} font-sans antialiased`}
+        className={`${syne.variable} ${figtree.variable} ${plexMono.variable} font-sans antialiased`}
       >
         <div className="atmosphere flex min-h-screen flex-col">
           <SiteHeader />

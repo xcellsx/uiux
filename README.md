@@ -1,36 +1,26 @@
 # Celine — Independent UI/UX Portfolio
 
-Standalone research-first UI/UX site (separate from the multidisciplinary CELSTUDIOSX portfolio).
+Standalone research-first UI/UX site (**celine.ux**), separate from the multidisciplinary CELSTUDIOSX portfolio.
 
-## Projects
+Live: [uiux-neon.vercel.app](https://uiux-neon.vercel.app/)
 
-1. **Ninkatec onboarding** — school 0→1, persona + journey + wireframes vs industry standards  
-2. **Amazon redesign** — personal, validated friction + competitive benchmark + flow redesign  
-3. **GXS Bank** — internship, workflow gaps, Figma critique, A/B & preference tests, questionnaires  
-4. **Shopee design test** — problem-first under timebox; lesson on depth over breadth  
+## Projects (order)
+
+1. **GXS Bank** — PD Intern · Money Lock flow-fit + UserTesting; Invest preference/A-B
+2. **Ninkatec** — Designer · consult → persona → onboarding web + DB (NDA)
+3. **Serenity** — E2E + AI · live prototype; lesson: research first
+4. **Shopee** — 1 week · price trust + variants; lesson: benchmark mobile commerce
+5. **Amazon** — ≤1 week · variant checkout inconsistency; thin research lesson
 
 ## Run locally
 
 ```bash
-cd ux-site
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3100](http://localhost:3100).
 
-## Deploy (independent of the main portfolio)
+## Deploy
 
-In Vercel: set **Root Directory** to `ux-site`, then deploy.
-
-```bash
-cd ux-site
-npm run build
-npx vercel --prod
-```
-
-Or deploy anonymously for a temporary preview:
-
-```bash
-cd ux-site && npx vercel deploy --yes --temporary
-```
+Vercel project: **uiux-neon** (repo root).
