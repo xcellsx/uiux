@@ -161,6 +161,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "Handed over an onboarding web experience that replaced scattered manual forms, with a database for staff, patients, and nurses.",
     cardHook: "Consult → persona Jane → onboarding web + database",
+    coverImage: "/images/projects/ninkatec-cover.png",
     coverTone: "ninkatec",
     problems: [
       {
@@ -253,7 +254,10 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "Redesigned for upfront price clarity and clearer product/variant presentation — then learned checkout users rarely want to change variants there, and I should have benchmarked mobile commerce, not web.",
     cardHook: "Price trust + variant clarity — 1-week mobile commerce sprint",
+    coverImage: "/images/projects/shopee-cover.webp",
     coverTone: "shopee",
+    figmaUrl:
+      "https://www.figma.com/design/NZ3ZCft1mF5LS6sNBGsgLU/Shopee-Design-Test?node-id=0-1",
     problems: [
       {
         id: "1",
@@ -274,7 +278,7 @@ export const caseStudies: CaseStudy[] = [
         decisions:
           "Surface the original number upfront; make variants more obvious (even on checkout); put product info on the page (image + variants) instead of a bottom sheet.",
         constraints:
-          "One-week solo redesign; Figma kept private; referenced web patterns more than mobile e-commerce apps.",
+          "One-week solo redesign; referenced web patterns more than mobile e-commerce apps.",
         whatWasDone:
           "Figma redesign covering price upfront, variant confirmation/edit, and in-page product/variant UI.",
         outcome:
@@ -297,7 +301,10 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "Wireframed a more uniform variant/checkout path with stock indicators and less upfront text — interview feedback said I’d drifted from the live web checkout, and a low-stock indicator may have been enough.",
     cardHook: "Variant checkout wireframes — stay focused on the real friction",
+    coverImage: "/images/projects/amazon-cover.webp",
     coverTone: "amazon",
+    figmaUrl:
+      "https://www.figma.com/design/ZWRkEGMMCHEK5pqT8pRxvn/UI-UX?node-id=20-2",
     problems: [
       {
         id: "1",

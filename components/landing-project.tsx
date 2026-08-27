@@ -65,6 +65,17 @@ export function LandingProject({ project }: { project: CaseStudy }) {
           </span>
         </div>
       </Link>
+
+      {project.figmaUrl ? (
+        <a
+          href={project.figmaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block font-mono text-[10px] tracking-[0.1em] text-ink/45 uppercase transition-colors hover:text-signal"
+        >
+          → Open in Figma ↗
+        </a>
+      ) : null}
     </article>
   )
 }
