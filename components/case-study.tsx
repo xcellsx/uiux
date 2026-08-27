@@ -2,43 +2,6 @@ import Link from "next/link"
 import type { CaseStudy } from "@/lib/content"
 import { SectionLabel } from "@/components/site-chrome"
 
-export function ProjectCard({ project }: { project: CaseStudy }) {
-  return (
-    <Link
-      href={`/work/${project.slug}`}
-      className="group hover-shift block border-t border-rule py-8 last:border-b"
-    >
-      <div className="grid gap-4 lg:grid-cols-[5rem_minmax(0,1fr)_auto] lg:items-start">
-        <p className="font-mono text-sm tracking-[0.14em] text-ink/25">{project.number}</p>
-        <div className="min-w-0 space-y-3">
-          <p className="max-w-2xl font-display text-[clamp(1.2rem,2.2vw,1.55rem)] font-semibold leading-snug tracking-[-0.02em] text-ink">
-            <span className="font-mono text-[10px] font-normal tracking-[0.12em] text-signal uppercase">
-              Outcome ·{" "}
-            </span>
-            {project.outcome}
-          </p>
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-ink/70 transition-colors group-hover:text-signal">
-              {project.title}
-            </h2>
-            <span className="font-mono text-[10px] tracking-[0.1em] text-ink/40 uppercase">
-              {project.role}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.1em] text-ink/40 uppercase">
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        </div>
-        <span className="font-mono text-[11px] tracking-[0.12em] text-ink/45 uppercase transition-colors group-hover:text-signal">
-          Open case →
-        </span>
-      </div>
-    </Link>
-  )
-}
-
 export function CaseStudyView({ study }: { study: CaseStudy }) {
   return (
     <article>

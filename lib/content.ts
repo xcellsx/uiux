@@ -26,6 +26,12 @@ export interface CaseStudy {
   tags: string[]
   /** Single headline outcome — the thing that should stick */
   outcome: string
+  /** One-line hook for the landing page (not the full outcome) */
+  cardHook: string
+  /** Optional cover image under /public */
+  coverImage?: string
+  /** Placeholder gradient when no cover image */
+  coverTone?: "gxs" | "ninkatec" | "serenity" | "shopee" | "amazon"
   problems: CaseProblem[]
   research: string[]
   streams: CaseStream[]
@@ -43,8 +49,9 @@ export const site = {
   resumeHref: "/CV_Celine%20Goh%20Hui%20Ling_130626.pdf",
   resumeDownload: "CV_Celine Goh Hui Ling_130626.pdf",
   tagline: "UI/UX design, research first.",
-  lede:
-    "An editorial portfolio of interface work — problem framing, validation, journeys, and wireframes before polish.",
+  lede: "Flows, validation, and wireframes before polish.",
+  heroLine: "I'm Celine, a UI/UX Designer.",
+  skills: ["Figma", "User Research", "UserTesting", "Wireframes", "Next.js"],
   process: [
     {
       step: "01",
@@ -91,6 +98,8 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Money Lock", "GXS Invest", "UserTesting", "Preference test"],
     outcome:
       "Built and ran the Money Lock end-to-end UserTesting workflow, and shipped preference/A-B directions for Lock (incl. logo) and GXS Invest — then handed off before results landed.",
+    cardHook: "Money Lock UserTesting + Invest preference/A-B tests",
+    coverTone: "gxs",
     problems: [
       {
         id: "1",
@@ -151,6 +160,8 @@ export const caseStudies: CaseStudy[] = [
     tags: ["0→1", "Client consult", "Persona", "Preference test"],
     outcome:
       "Handed over an onboarding web experience that replaced scattered manual forms, with a database for staff, patients, and nurses.",
+    cardHook: "Consult → persona Jane → onboarding web + database",
+    coverTone: "ninkatec",
     problems: [
       {
         id: "1",
@@ -194,6 +205,9 @@ export const caseStudies: CaseStudy[] = [
     tags: ["UI / UX", "AI", "Live prototype", "Figma"],
     outcome:
       "Shipped a Figma workflow + live web prototype of a mobile-meant task app — and learned from interviews that thin research left ND-friendly claims hard to defend.",
+    cardHook: "Figma + live prototype — lesson: research first",
+    coverImage: "/images/projects/serenity-cover.png",
+    coverTone: "serenity",
     problems: [
       {
         id: "1",
@@ -238,6 +252,8 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Mobile", "Checkout", "1 week"],
     outcome:
       "Redesigned for upfront price clarity and clearer product/variant presentation — then learned checkout users rarely want to change variants there, and I should have benchmarked mobile commerce, not web.",
+    cardHook: "Price trust + variant clarity — 1-week mobile commerce sprint",
+    coverTone: "shopee",
     problems: [
       {
         id: "1",
@@ -280,6 +296,8 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Checkout", "Wireframes", "Interview feedback"],
     outcome:
       "Wireframed a more uniform variant/checkout path with stock indicators and less upfront text — interview feedback said I’d drifted from the live web checkout, and a low-stock indicator may have been enough.",
+    cardHook: "Variant checkout wireframes — stay focused on the real friction",
+    coverTone: "amazon",
     problems: [
       {
         id: "1",
