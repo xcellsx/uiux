@@ -1,4 +1,6 @@
-import { SectionLabel } from "@/components/site-chrome"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { BracketsLabel } from "@/components/brackets-label"
 import { site } from "@/lib/content"
 
 export const metadata = {
@@ -8,42 +10,38 @@ export const metadata = {
 
 export default function ApproachPage() {
   return (
-    <div className="px-[clamp(1.5rem,4vw,5rem)] py-[clamp(2rem,6vh,4rem)]">
-      <SectionLabel>[ Approach ]</SectionLabel>
-      <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.1rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-        Across projects, I start with the problem — not the screens.
-      </h1>
-      <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-fog">
-        Research and validation, then persona and user journey mapping, then wireframes
-        benchmarked against industry standards, then testing. That spine stays consistent from
-        school 0→1 work to internship product teams.
-      </p>
-
-      <ol className="mt-14 space-y-10">
-        {site.process.map((item) => (
-          <li
-            key={item.step}
-            className="grid gap-3 md:grid-cols-[4.5rem_minmax(10rem,22%)_1fr] md:gap-6"
-          >
-            <p className="font-mono text-[11px] tracking-[0.14em] text-signal uppercase">
-              {item.step}
-            </p>
-            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
-              {item.title}
-            </h2>
-            <p className="font-sans text-sm leading-relaxed text-fog md:text-base">{item.body}</p>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-16 max-w-2xl">
-        <SectionLabel>[ Working // Note ]</SectionLabel>
-        <p className="mt-4 font-sans text-sm leading-relaxed text-fog md:text-base">
-          A Shopee design-test critique taught me to go deep on one issue instead of fixing
-          everything at once. That prioritization habit now shapes how I scope research, journeys,
-          and redesigns.
+    <div className="bg-offwhite text-offblack">
+      <section className="px-[clamp(1.5rem,4vw,5rem)] pt-[clamp(2rem,5vh,4rem)] pb-[clamp(3rem,8vh,5rem)]">
+        <Link
+          href="/"
+          className="home-link group mb-[clamp(2rem,5vh,3rem)] inline-flex w-fit items-center gap-2 font-mono text-xs uppercase tracking-[0.12em]"
+        >
+          <ArrowUpRight className="size-3 shrink-0 rotate-180 transition-transform group-hover:-translate-x-0.5" strokeWidth={1.5} />
+          Back
+        </Link>
+        <BracketsLabel segments={["Approach"]} size="sm" />
+        <h1 className="mt-6 font-serif text-[clamp(2.5rem,5vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-terracotta">
+          Across projects, I start with the problem — not the screens.
+        </h1>
+        <p className="mt-5 max-w-2xl font-sans text-sm leading-relaxed text-offblack/75">
+          Research and validation, then persona and user journey mapping, then wireframes
+          benchmarked against industry standards, then testing.
         </p>
-      </div>
+      </section>
+
+      <section className="border-t border-offblack/10 px-[clamp(1.5rem,4vw,5rem)] py-[clamp(3rem,8vh,5rem)]">
+        <div className="border-t border-[#E5E7EB]">
+          {site.process.map((item) => (
+            <div
+              key={item.step}
+              className="grid gap-4 border-b border-[#E5E7EB] py-4 sm:grid-cols-[minmax(10rem,28%)_1fr] sm:gap-8"
+            >
+              <BracketsLabel segments={[item.step, item.title]} size="xs" />
+              <p className="font-sans text-sm leading-[1.6] text-offblack">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

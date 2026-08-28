@@ -49,8 +49,9 @@ export const site = {
   resumeHref: "/CV_Celine%20Goh%20Hui%20Ling_130626.pdf",
   resumeDownload: "CV_Celine Goh Hui Ling_130626.pdf",
   tagline: "UI/UX design, research first.",
-  lede: "Flows, validation, and wireframes before polish.",
-  heroLine: "I'm Celine, a UI/UX Designer.",
+  lede:
+    "Designing intuitive user flows, modeling architectural spaces and organic 3D visuals, and developing responsive front-end applications.",
+  heroLine: "I'm Celine, a Creative Technologist & Interaction Designer.",
   skills: ["Figma", "User Research", "UserTesting", "Wireframes", "Next.js"],
   process: [
     {

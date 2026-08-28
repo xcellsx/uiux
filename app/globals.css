@@ -1,35 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0c1219;
-  --mist: #edf2f6;
-  --mist-deep: #d8e3ec;
-  --signal: #1b7a6e;
-  --signal-soft: rgba(27, 122, 110, 0.14);
-  --fog: rgba(12, 18, 25, 0.58);
-  --rule: rgba(12, 18, 25, 0.1);
-  --background: var(--mist);
-  --foreground: var(--ink);
+  --offwhite: #f5f2ec;
+  --offblack: #1c1b18;
+  --terracotta: #ae2217;
+  --line: rgba(28, 27, 24, 0.1);
+  --section-padding-x: clamp(1.5rem, 4vw, 5rem);
+  --section-padding-y: clamp(3rem, 8vh, 5rem);
+  --background: var(--offwhite);
+  --foreground: var(--offblack);
 }
 
 @theme inline {
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --font-display: var(--font-syne), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --color-ink: var(--ink);
-  --color-mist: var(--mist);
-  --color-mist-deep: var(--mist-deep);
-  --color-signal: var(--signal);
-  --color-signal-soft: var(--signal-soft);
-  --color-fog: var(--fog);
-  --color-rule: var(--rule);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --color-offwhite: var(--offwhite);
+  --color-offblack: var(--offblack);
+  --color-terracotta: var(--terracotta);
+  --color-line: var(--line);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 }
 
 @layer base {
   * {
-    border-color: var(--rule);
+    border-color: var(--line);
   }
 
   html {
@@ -37,119 +33,91 @@
   }
 
   body {
-    background: var(--mist);
-    color: var(--ink);
+    background: var(--offwhite);
+    color: var(--offblack);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--signal) 28%, white);
+    background: color-mix(in oklab, var(--terracotta) 22%, white);
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display);
+  .font-serif {
+    font-family: var(--font-serif);
   }
 
   .font-mono {
     font-family: var(--font-mono);
   }
 
-  .atmosphere {
-    background:
-      radial-gradient(ellipse 70% 50% at 85% -10%, rgba(27, 122, 110, 0.16), transparent 55%),
-      radial-gradient(ellipse 50% 40% at -5% 30%, rgba(12, 18, 25, 0.05), transparent 50%),
-      linear-gradient(165deg, #f5f8fb 0%, var(--mist) 42%, #e4edf4 100%);
-    background-attachment: fixed;
+  .accent-rule {
+    background-color: var(--terracotta);
   }
 
-  .hero-plane {
-    background:
-      linear-gradient(115deg, transparent 35%, rgba(27, 122, 110, 0.08) 100%),
-      radial-gradient(ellipse 90% 80% at 70% 40%, rgba(216, 227, 236, 0.9), transparent 70%);
+  .home-link {
+    transition: color 0.3s, opacity 0.3s;
   }
 
-  .journey-lines {
-    background-image:
-      radial-gradient(circle at 20% 40%, rgba(27, 122, 110, 0.35) 0 1.5px, transparent 2px),
-      radial-gradient(circle at 45% 28%, rgba(12, 18, 25, 0.2) 0 1.5px, transparent 2px),
-      radial-gradient(circle at 68% 55%, rgba(27, 122, 110, 0.4) 0 2px, transparent 2.5px),
-      radial-gradient(circle at 82% 22%, rgba(12, 18, 25, 0.18) 0 1.5px, transparent 2px),
-      linear-gradient(
-        105deg,
-        transparent 0%,
-        transparent 18%,
-        rgba(27, 122, 110, 0.22) 18.2%,
-        transparent 18.5%,
-        transparent 42%,
-        rgba(12, 18, 25, 0.12) 42.2%,
-        transparent 42.5%,
-        transparent 65%,
-        rgba(27, 122, 110, 0.18) 65.2%,
-        transparent 65.5%
-      );
-    animation: drift 18s ease-in-out infinite alternate;
+  .home-link:hover {
+    color: var(--terracotta);
+    opacity: 1;
   }
 
-  .reveal {
-    animation: rise 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .footer-nav-link {
+    display: inline-block;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1c1b18;
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .reveal-delay-1 {
-    animation-delay: 100ms;
+  .footer-nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #9ca3af;
+    transform: scaleX(0);
+    transform-origin: 50%;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .reveal-delay-2 {
-    animation-delay: 200ms;
+  .footer-nav:hover .footer-nav-link,
+  .footer-nav-link:hover {
+    color: var(--terracotta);
   }
 
-  .reveal-delay-3 {
-    animation-delay: 300ms;
+  .footer-nav:hover .footer-nav-link::after,
+  .footer-nav-link:hover::after {
+    background-color: var(--terracotta);
+    transform: scaleX(1);
   }
 
-  .hover-shift {
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  .skill-marker-active {
+    display: none;
   }
 
-  .hover-shift:hover {
-    transform: translateX(6px);
+  .skill-item:hover .skill-marker-idle {
+    display: none;
   }
 
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .skill-item:hover .skill-marker-active {
+    display: inline;
   }
 
-  @keyframes drift {
-    from {
-      transform: translate3d(0, 0, 0) scale(1);
-      opacity: 0.7;
-    }
-    to {
-      transform: translate3d(-1.5%, 1%, 0) scale(1.03);
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .reveal-delay-1,
-    .reveal-delay-2,
-    .reveal-delay-3,
-    .journey-lines {
-      animation: none;
-    }
-
-    .hover-shift:hover {
-      transform: none;
-    }
+  .skill-item:hover .skill-keyword {
+    color: var(--terracotta);
   }
 }
