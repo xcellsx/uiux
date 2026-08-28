@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { DM_Sans, Playfair_Display, Space_Mono } from "next/font/google"
-import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { site } from "@/lib/content"
 import "./globals.css"
 
@@ -31,11 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         className={`${playfair.variable} ${dmSans.variable} ${spaceMono.variable} font-sans antialiased`}
       >
-        <div className="atmosphere flex min-h-screen flex-col">
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </div>
+        {children}
       </body>
     </html>
   )
